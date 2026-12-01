@@ -323,7 +323,7 @@ function adminShell(content) {
     ['__menu', '☰', 'Menu']
   ];
   return `
-  <div class="shell admin">
+  <div class="shell admin ${adminMenuCollapsed() ? 'menu-collapsed' : ''}">
     ${state.sidebarOpen ? '<div class="sidebar-scrim" onclick="toggleSidebar()"></div>' : ''}
     <aside class="sidebar ${state.sidebarOpen ? 'open' : ''}">
       <div class="brand">
@@ -346,6 +346,7 @@ function adminShell(content) {
     <div class="admin-main">
       <header class="topbar">
         <button class="icon-btn only-mobile" onclick="toggleSidebar()" title="Menu">☰</button>
+        <button class="icon-btn only-desktop" onclick="toggleSidebarCollapse()" title="Hide / show menu">☰</button>
         <div class="brand"><div class="brand-name">CDLSHS Smart Registrar</div></div>
         <div class="topbar-actions">
           <button class="icon-btn" onclick="go('notifications')" title="Notifications">🔔
@@ -370,6 +371,16 @@ function adminShell(content) {
 }
 
 function toggleSidebar() { state.sidebarOpen = !state.sidebarOpen; render(); }
+
+/* Desktop: collapse the whole admin sidebar to give the page more room. Remembered per browser. */
+function adminMenuCollapsed() {
+  try { return localStorage.getItem('adminMenuCollapsed') === '1'; } catch (e) { return false; }
+}
+function toggleSidebarCollapse() {
+  const next = !adminMenuCollapsed();
+  try { localStorage.setItem('adminMenuCollapsed', next ? '1' : '0'); } catch (e) {}
+  render();
+}
 
 /* ---------- bottom-nav sliding pill ----------
    The nav node is reused across renders (same tabs) so the pill element

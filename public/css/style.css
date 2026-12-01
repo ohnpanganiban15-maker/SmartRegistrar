@@ -810,6 +810,14 @@ html[data-theme="dark"] .chat-item .subj { color:var(--primary-deep); }
 
 /* ---------- 21. Responsive ---------- */
 .only-mobile { display:none !important; }
+.only-desktop { display:flex; }
+/* desktop: admin sidebar can be collapsed to a hidden state */
+@media (min-width: 861px) {
+  .shell.admin.menu-collapsed .sidebar { display:none; }
+}
+@media (max-width: 860px) {
+  .only-desktop { display:none !important; }
+}
 @media (max-width: 960px) {
   .stat-grid { grid-template-columns:repeat(2,1fr); }
   .grid-3 { grid-template-columns:1fr 1fr; }
