@@ -459,11 +459,8 @@ function syncSidebar() {
   const fresh = document.querySelector('.side-items');
   if (!fresh) { _sideCache = null; return; }
   let box = fresh;
-  /* reuse the old node (so the pill slides smoothly) only while the menu itself is unchanged;
-     when items are hidden/shown or Customize is toggled, the fresh markup must be used */
-  const sig = fresh.getAttribute('data-navkey') + '|' + navEditing + '|' + [...hiddenNavSet()].join(',');
-  if (_sideCache && _sideCache.sig === sig) { fresh.replaceWith(_sideCache.el); box = _sideCache.el; }
-  else _sideCache = { el: fresh, sig };
+  if (_sideCache) { fresh.replaceWith(_sideCache.el); box = _sideCache.el; }
+  else _sideCache = { el: fresh };
   box.querySelectorAll('.side-item[data-view]').forEach(b =>
     b.classList.toggle('active', b.getAttribute('data-view') === state.view));
   const chats = (state.chats || []).filter(m => m.status === 'Open').length;
