@@ -136,6 +136,25 @@ body.has-modal { overflow:hidden; }
 .btn-sm { padding:7px 13px; min-height:34px; font-size:12.5px; border-radius:11px; }
 .btn-block { width:100%; }
 
+/* ---- Discord-style buttons: flat color, darker on hover, no lift or shine ---- */
+.btn { border-radius:4px; font-weight:600; letter-spacing:0; transition:background-color .15s ease, color .15s ease, transform .08s ease, box-shadow .15s ease; }
+.btn::after { display:none; }
+.btn:hover, .btn-primary:hover, .btn-accent:hover, .btn-outline:hover, .btn-danger:hover, .btn-success:hover, .btn-ghost:hover { transform:none; filter:none; }
+.btn:active { transform:translateY(1px); }
+.btn-primary { background:#5865F2; color:#fff; box-shadow:none; }
+.btn-primary:hover { background:#4752C4; box-shadow:none; }
+.btn-accent { background:#FEE75C; color:#1E1F22; box-shadow:none; }
+.btn-accent:hover { background:#E6D252; box-shadow:none; }
+.btn-outline { background:transparent; color:#5865F2; border:1px solid #5865F2; box-shadow:none; }
+.btn-outline:hover { background:rgba(88,101,242,.12); border-color:#5865F2; box-shadow:none; }
+.btn-danger { background:#DA373C; color:#fff; box-shadow:none; }
+.btn-danger:hover { background:#A12828; box-shadow:none; }
+.btn-success { background:#23A55A; color:#fff; box-shadow:none; }
+.btn-success:hover { background:#1A7F45; box-shadow:none; }
+.btn-ghost { background:#4E5058; color:#fff; border:none; box-shadow:none; }
+.btn-ghost:hover { background:#6D6F78; box-shadow:none; }
+.btn-sm { border-radius:3px; }
+
 .field { margin-bottom:14px; }
 .field label { display:block; font-size:11.5px; font-weight:800; color:var(--muted); margin-bottom:7px; letter-spacing:.07em; text-transform:uppercase; }
 .input, select.input, textarea.input {
