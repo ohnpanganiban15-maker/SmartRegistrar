@@ -37,7 +37,11 @@ function viewAdminDashboard() {
     <div class="panel">
       <div class="panel-title">
         <span>Upcoming Pickup Schedule</span>
-        <button class="btn btn-sm btn-primary" onclick="go('adminAvailability')">+ Set schedule</button>
+        <span>
+          <button class="btn btn-sm btn-primary" id="set-schedule-btn" onclick="go('adminAvailability')"
+            style="${setScheduleHidden() ? 'display:none' : ''}">+ Set schedule</button>
+          <button class="btn btn-sm btn-ghost" onclick="toggleSetSchedule()">${setScheduleHidden() ? 'Show button' : 'Hide button'}</button>
+        </span>
       </div>
       ${upcoming.length === 0 ? '<div class="empty">No pickup schedule yet — click "Set schedule" to add slots.</div>' :
         upcoming.map(([date, rows]) => `
@@ -845,4 +849,14 @@ function viewAdminReports() {
       ${r.topDocuments.length ? barChart(r.topDocuments.map(x => ({ label: x.doc_type, value: x.c })), 'var(--accent-deep)') : '<div class="empty">No data.</div>'}
     </div>
   </div>`;
+}
+
+/* Hide/show the "+ Set schedule" button on the dashboard. Remembered per browser. */
+function setScheduleHidden() {
+  try { return localStorage.getItem('hideSetScheduleBtn') === '1'; } catch (e) { return false; }
+}
+function toggleSetSchedule() {
+  const hide = !setScheduleHidden();
+  try { localStorage.setItem('hideSetScheduleBtn', hide ? '1' : '0'); } catch (e) {}
+  render();
 }
