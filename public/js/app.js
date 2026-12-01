@@ -305,6 +305,21 @@ function studentShell(content) {
   </div>`;
 }
 
+/* Admin sidebar: which menu items the registrar chose to hide (kept per browser).
+   The Dashboard can never be hidden, so the admin can always get back. */
+let navEditing = false;
+function hiddenNavSet() {
+  try { return new Set(JSON.parse(localStorage.getItem('hiddenAdminNav') || '[]')); }
+  catch (e) { return new Set(); }
+}
+function toggleNavItem(v) {
+  const s = hiddenNavSet();
+  s.has(v) ? s.delete(v) : s.add(v);
+  try { localStorage.setItem('hiddenAdminNav', JSON.stringify([...s])); } catch (e) {}
+  render();
+}
+function toggleNavEditing() { navEditing = !navEditing; render(); }
+
 function adminShell(content) {
   const cur = state.view;
   const items = [
@@ -316,6 +331,8 @@ function adminShell(content) {
     ['adminReports', '📊', 'Reports'], ['adminAnalytics', '📈', 'Analytics'],
     ['adminLogs', '≡', 'Activity Logs']
   ];
+  const hidden = hiddenNavSet();
+  const visibleItems = items.filter(([v]) => navEditing || !hidden.has(v));
   const openChats = (state.chats || []).filter(m => m.status === 'Open').length;
   const mobileNav = [
     ['adminDashboard', '⌂', 'Home'], ['adminStudents', '👥', 'Students'],
@@ -332,13 +349,17 @@ function adminShell(content) {
       </div>
       <div class="side-items" data-navkey="admin-side">
         <span class="side-pill" aria-hidden="true"></span>
-        ${items.map(([v, ic, lb]) => `
-          <button data-view="${v}" class="side-item ${cur === v ? 'active' : ''}" onclick="go('${v}')">
+        ${visibleItems.map(([v, ic, lb]) => `
+          <button data-view="${v}" class="side-item ${cur === v ? 'active' : ''}" onclick="go('${v}')"
+            style="${hidden.has(v) ? 'opacity:.45' : ''}">
             <span class="ic">${ic}</span>${lb}
+            ${navEditing && v !== 'adminDashboard' ? `<input type="checkbox" title="Show in menu" ${hidden.has(v) ? '' : 'checked'}
+              onclick="event.stopPropagation();toggleNavItem('${v}')" style="margin-left:auto;">` : ''}
             ${v === 'adminService' ? `<span class="side-badge" data-count="chats"${openChats ? '' : ' style="display:none"'}>${openChats > 9 ? '9+' : openChats}</span>` : ''}
             ${v === 'adminRequests' ? `<span class="side-badge" data-count="pending"${state.pendingReq ? '' : ' style="display:none"'}>${state.pendingReq > 9 ? '9+' : state.pendingReq}</span>` : ''}
           </button>`).join('')}
         <button class="side-item" onclick="window.open('/download.html','_blank','noopener')"><span class="ic">⬇</span>Download App</button>
+        <button class="side-item" onclick="toggleNavEditing()"><span class="ic">⚙</span>${navEditing ? 'Done' : 'Customize menu'}</button>
         <button class="side-item" onclick="askLogout()"><span class="ic">↩</span>Log out</button>
       </div>
       <div class="side-foot">Smart Registrar v1.0 · LAN mode</div>
